@@ -1,0 +1,592 @@
+{
+  "synthetic_data": true,
+  "note": "All trays are procedurally rendered; no real cashew photos.",
+  "splits": {
+    "train": {
+      "n_trays": 90,
+      "seed_start": 10000,
+      "lighting": "normal"
+    },
+    "val": {
+      "n_trays": 30,
+      "seed_start": 20000,
+      "lighting": "normal"
+    },
+    "test": {
+      "n_trays": 40,
+      "seed_start": 30000,
+      "lighting": "normal"
+    },
+    "lighting_shift": {
+      "n_trays": 40,
+      "seed_start": 40000,
+      "lighting": "shift"
+    }
+  },
+  "features": [
+    "area",
+    "perimeter",
+    "compactness",
+    "extent",
+    "aspect_ratio",
+    "eccentricity",
+    "major_axis",
+    "minor_axis",
+    "rel_r",
+    "rel_g",
+    "rel_b",
+    "rel_luma",
+    "rel_r_minus_g",
+    "rel_g_minus_b",
+    "rel_saturation",
+    "std_luma_rel",
+    "dark_fraction",
+    "very_dark_fraction",
+    "hole_fraction",
+    "texture_grad_rel",
+    "luma_p10_rel",
+    "luma_p90_rel",
+    "luma_cv",
+    "red_blue_ratio",
+    "edge_roughness"
+  ],
+  "train_loss_first": 0.6335,
+  "train_loss_last": 0.001,
+  "val": {
+    "detection": {
+      "truth_kernels": 480,
+      "matched": 478,
+      "missed": 2,
+      "false_positives": 6,
+      "detection_rate": 0.9958
+    },
+    "mlp": {
+      "accuracy": 0.9958,
+      "macro_f1": 0.9962,
+      "per_grade": {
+        "whole_white": {
+          "precision": 0.9934,
+          "recall": 1.0,
+          "f1": 0.9967,
+          "support": 151
+        },
+        "scorched": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 69
+        },
+        "shrivelled": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 68
+        },
+        "split_broken": {
+          "precision": 0.9895,
+          "recall": 1.0,
+          "f1": 0.9947,
+          "support": 94
+        },
+        "insect_damaged": {
+          "precision": 1.0,
+          "recall": 0.9792,
+          "f1": 0.9895,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          151,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          69,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          68,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          94,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          94
+        ]
+      ],
+      "n_kernels": 478
+    },
+    "rule_baseline": {
+      "accuracy": 0.7845,
+      "macro_f1": 0.7794,
+      "per_grade": {
+        "whole_white": {
+          "precision": 0.8344,
+          "recall": 0.8344,
+          "f1": 0.8344,
+          "support": 151
+        },
+        "scorched": {
+          "precision": 0.9552,
+          "recall": 0.9275,
+          "f1": 0.9412,
+          "support": 69
+        },
+        "shrivelled": {
+          "precision": 0.4286,
+          "recall": 0.5735,
+          "f1": 0.4906,
+          "support": 68
+        },
+        "split_broken": {
+          "precision": 0.7677,
+          "recall": 0.8085,
+          "f1": 0.7876,
+          "support": 94
+        },
+        "insect_damaged": {
+          "precision": 1.0,
+          "recall": 0.7292,
+          "f1": 0.8434,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          126,
+          0,
+          25,
+          0,
+          0
+        ],
+        [
+          3,
+          64,
+          2,
+          0,
+          0
+        ],
+        [
+          10,
+          3,
+          39,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          76,
+          0
+        ],
+        [
+          12,
+          0,
+          7,
+          7,
+          70
+        ]
+      ],
+      "n_kernels": 478
+    },
+    "mlp_counts": {
+      "count_mae_per_grade": {
+        "whole_white": 0.0333,
+        "scorched": 0.1,
+        "shrivelled": 0.0,
+        "split_broken": 0.1333,
+        "insect_damaged": 0.0667
+      },
+      "count_mae_total_per_tray": 0.3333,
+      "n_trays": 30
+    },
+    "rule_baseline_counts": {
+      "count_mae_per_grade": {
+        "whole_white": 0.8667,
+        "scorched": 0.3,
+        "shrivelled": 1.3667,
+        "split_broken": 1.0667,
+        "insect_damaged": 0.8667
+      },
+      "count_mae_total_per_tray": 4.4667,
+      "n_trays": 30
+    }
+  },
+  "test": {
+    "detection": {
+      "truth_kernels": 640,
+      "matched": 638,
+      "missed": 2,
+      "false_positives": 16,
+      "detection_rate": 0.9969
+    },
+    "mlp": {
+      "accuracy": 0.9937,
+      "macro_f1": 0.9938,
+      "per_grade": {
+        "whole_white": {
+          "precision": 0.9862,
+          "recall": 1.0,
+          "f1": 0.993,
+          "support": 214
+        },
+        "scorched": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 108
+        },
+        "shrivelled": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 106
+        },
+        "split_broken": {
+          "precision": 0.9907,
+          "recall": 0.9907,
+          "f1": 0.9907,
+          "support": 108
+        },
+        "insect_damaged": {
+          "precision": 1.0,
+          "recall": 0.9706,
+          "f1": 0.9851,
+          "support": 102
+        }
+      },
+      "confusion_matrix": [
+        [
+          214,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          108,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          106,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          107,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          1,
+          99
+        ]
+      ],
+      "n_kernels": 638
+    },
+    "rule_baseline": {
+      "accuracy": 0.7727,
+      "macro_f1": 0.77,
+      "per_grade": {
+        "whole_white": {
+          "precision": 0.8614,
+          "recall": 0.8131,
+          "f1": 0.8365,
+          "support": 214
+        },
+        "scorched": {
+          "precision": 0.9898,
+          "recall": 0.8981,
+          "f1": 0.9417,
+          "support": 108
+        },
+        "shrivelled": {
+          "precision": 0.4599,
+          "recall": 0.5943,
+          "f1": 0.5185,
+          "support": 106
+        },
+        "split_broken": {
+          "precision": 0.6866,
+          "recall": 0.8519,
+          "f1": 0.7603,
+          "support": 108
+        },
+        "insect_damaged": {
+          "precision": 1.0,
+          "recall": 0.6569,
+          "f1": 0.7929,
+          "support": 102
+        }
+      },
+      "confusion_matrix": [
+        [
+          174,
+          0,
+          40,
+          0,
+          0
+        ],
+        [
+          5,
+          97,
+          6,
+          0,
+          0
+        ],
+        [
+          11,
+          1,
+          63,
+          31,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          92,
+          0
+        ],
+        [
+          12,
+          0,
+          12,
+          11,
+          67
+        ]
+      ],
+      "n_kernels": 638
+    },
+    "mlp_counts": {
+      "count_mae_per_grade": {
+        "whole_white": 0.075,
+        "scorched": 0.175,
+        "shrivelled": 0.05,
+        "split_broken": 0.15,
+        "insect_damaged": 0.15
+      },
+      "count_mae_total_per_tray": 0.6,
+      "n_trays": 40
+    },
+    "rule_baseline_counts": {
+      "count_mae_per_grade": {
+        "whole_white": 1.1,
+        "scorched": 0.375,
+        "shrivelled": 1.525,
+        "split_broken": 1.275,
+        "insect_damaged": 0.875
+      },
+      "count_mae_total_per_tray": 5.15,
+      "n_trays": 40
+    }
+  },
+  "lighting_shift": {
+    "detection": {
+      "truth_kernels": 640,
+      "matched": 619,
+      "missed": 21,
+      "false_positives": 18,
+      "detection_rate": 0.9672
+    },
+    "mlp": {
+      "accuracy": 0.9305,
+      "macro_f1": 0.9204,
+      "per_grade": {
+        "whole_white": {
+          "precision": 1.0,
+          "recall": 0.9543,
+          "f1": 0.9766,
+          "support": 197
+        },
+        "scorched": {
+          "precision": 0.7034,
+          "recall": 1.0,
+          "f1": 0.8259,
+          "support": 83
+        },
+        "shrivelled": {
+          "precision": 0.9767,
+          "recall": 0.7778,
+          "f1": 0.866,
+          "support": 108
+        },
+        "split_broken": {
+          "precision": 0.9813,
+          "recall": 1.0,
+          "f1": 0.9906,
+          "support": 105
+        },
+        "insect_damaged": {
+          "precision": 0.9667,
+          "recall": 0.9206,
+          "f1": 0.9431,
+          "support": 126
+        }
+      },
+      "confusion_matrix": [
+        [
+          188,
+          3,
+          1,
+          1,
+          4
+        ],
+        [
+          0,
+          83,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          24,
+          84,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          105,
+          0
+        ],
+        [
+          0,
+          8,
+          1,
+          1,
+          116
+        ]
+      ],
+      "n_kernels": 619
+    },
+    "rule_baseline": {
+      "accuracy": 0.6494,
+      "macro_f1": 0.6312,
+      "per_grade": {
+        "whole_white": {
+          "precision": 0.7576,
+          "recall": 0.7614,
+          "f1": 0.7595,
+          "support": 197
+        },
+        "scorched": {
+          "precision": 0.6333,
+          "recall": 0.9157,
+          "f1": 0.7488,
+          "support": 83
+        },
+        "shrivelled": {
+          "precision": 0.2593,
+          "recall": 0.2593,
+          "f1": 0.2593,
+          "support": 108
+        },
+        "split_broken": {
+          "precision": 0.6565,
+          "recall": 0.819,
+          "f1": 0.7288,
+          "support": 105
+        },
+        "insect_damaged": {
+          "precision": 1.0,
+          "recall": 0.4921,
+          "f1": 0.6596,
+          "support": 126
+        }
+      },
+      "confusion_matrix": [
+        [
+          150,
+          6,
+          41,
+          0,
+          0
+        ],
+        [
+          3,
+          76,
+          3,
+          1,
+          0
+        ],
+        [
+          16,
+          33,
+          28,
+          31,
+          0
+        ],
+        [
+          0,
+          1,
+          18,
+          86,
+          0
+        ],
+        [
+          29,
+          4,
+          18,
+          13,
+          62
+        ]
+      ],
+      "n_kernels": 619
+    },
+    "mlp_counts": {
+      "count_mae_per_grade": {
+        "whole_white": 0.225,
+        "scorched": 0.7,
+        "shrivelled": 0.55,
+        "split_broken": 0.175,
+        "insect_damaged": 0.475
+      },
+      "count_mae_total_per_tray": 2.125,
+      "n_trays": 40
+    },
+    "rule_baseline_counts": {
+      "count_mae_per_grade": {
+        "whole_white": 1.375,
+        "scorched": 1.075,
+        "shrivelled": 2.025,
+        "split_broken": 1.4,
+        "insect_damaged": 1.6
+      },
+      "count_mae_total_per_tray": 7.475,
+      "n_trays": 40
+    }
+  }
+}
